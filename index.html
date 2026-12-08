@@ -14,6 +14,15 @@
       href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script>
+      // الوضع الداكن المختار من الزائر يتطبق قبل ما الصفحة ترسم،
+      // عشان الفتح المباشر يفضل بنفس الوضع من غير وميض فاتح.
+      try {
+        if (localStorage.getItem('amr-theme') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
