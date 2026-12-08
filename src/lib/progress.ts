@@ -6,8 +6,10 @@ import { supabase } from './supabase';
  * تسمح لكل مستخدم بالاطلاع على صفوفه وإضافتها وحذفها فقط.
  */
 
+const db = supabase!;
+
 export async function fetchEnrollment(userId: string, seriesId: string): Promise<boolean> {
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('enrollments')
     .select('series_id')
     .eq('user_id', userId)
@@ -18,7 +20,7 @@ export async function fetchEnrollment(userId: string, seriesId: string): Promise
 }
 
 export async function joinSeries(userId: string, seriesId: string): Promise<void> {
-  const { error } = await supabase
+  const { error } = await db
     .from('enrollments')
     .upsert({ user_id: userId, series_id: seriesId }, { onConflict: 'user_id,series_id' });
   if (error) throw error;
@@ -26,7 +28,7 @@ export async function joinSeries(userId: string, seriesId: string): Promise<void
 
 export async function fetchListenedLessonIds(userId: string, lessonIds: string[]): Promise<Set<string>> {
   if (lessonIds.length === 0) return new Set();
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('lesson_progress')
     .select('lesson_id')
     .eq('user_id', userId)
@@ -36,14 +38,14 @@ export async function fetchListenedLessonIds(userId: string, lessonIds: string[]
 }
 
 export async function markLessonListened(userId: string, lessonId: string): Promise<void> {
-  const { error } = await supabase
+  const { error } = await db
     .from('lesson_progress')
     .upsert({ user_id: userId, lesson_id: lessonId }, { onConflict: 'user_id,lesson_id' });
   if (error) throw error;
 }
 
 export async function unmarkLessonListened(userId: string, lessonId: string): Promise<void> {
-  const { error } = await supabase
+  const { error } = await db
     .from('lesson_progress')
     .delete()
     .eq('user_id', userId)
