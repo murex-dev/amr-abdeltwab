@@ -74,9 +74,22 @@ export default function NotificationBell() {
           setOpen((o) => !o);
           if (!open) markAllRead();
         }}
-        className="relative p-2 rounded-lg border border-[#e5e5e5] dark:border-[#292929] hover:bg-[#f8f9fa] dark:hover:bg-[#202020]"
+        className="relative p-2 rounded-lg border border-[#e5e5e5] dark:border-[#292929] hover:bg-[#f8f9fa] dark:hover:bg-[#202020] text-[#171717] dark:text-white"
       >
-        🔔
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+          <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+        </svg>
         {unread > 0 && (
           <span className="absolute -top-1 -left-1 min-w-5 h-5 px-1 rounded-full bg-[#dc2626] text-white text-[11px] font-bold flex items-center justify-center">
             {unread}
@@ -101,7 +114,7 @@ export default function NotificationBell() {
                   className="px-4 py-3 border-b border-[#f0f0f0] dark:border-[#222222] last:border-0"
                 >
                   {n.link ? (
-                    <a href={n.link} className="font-semibold hover:text-[#2563eb]">
+                    <a href={n.link} className="font-semibold hover:text-[#8C6D1F]">
                       {n.title}
                     </a>
                   ) : (
