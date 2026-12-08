@@ -1,21 +1,46 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import NotificationBell from './NotificationBell';
+import { getSupabase } from '../lib/supabase';
 
 const NAV = [
   { to: '/achievements', label: 'الإنجازات' },
+  { to: '/accountability', label: 'جدول المحاسبة' },
   { to: '/suggestions', label: 'الملاحظات والاقتراحات' },
 ];
 
+/** الترويسة: تعرض «حسابي» بدلًا من زر الدخول عند تسجيل الدخول. */
 export default function Header() {
   const [dark, setDark] = useState(
     () => document.documentElement.classList.contains('dark'),
   );
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
   }, [dark]);
+
+  useEffect(() => {
+    const client = getSupabase();
+    if (!client) return;
+    client.auth.getSession().then(({ data }) => setUserEmail(data.session?.user.email ?? null));
+    const { data: listener } = client.auth.onAuthStateChange((_event, session) => {
+      setUserEmail(session?.user.email ?? null);
+    });
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  const logout = async () => {
+    const client = getSupabase();
+    if (client) await client.auth.signOut();
+    setUserEmail(null);
+    setAccountOpen(false);
+    setMenuOpen(false);
+    navigate('/');
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-surface border-b border-border shadow-sm">
@@ -46,20 +71,10 @@ export default function Header() {
             type="button"
             onClick={() => setDark((d) => !d)}
             aria-label={dark ? 'الوضع الفاتح' : 'الوضع الداكن'}
-            className="p-1.5 sm:p-2 rounded-lg border border-border hover:bg-background dark:hover:bg-[#202020] text-foreground dark:text-white"
+            className="p-1.5 sm:p-2 rounded-lg border border-border hover:bg-background dark:hover:bg-[#202020]"
           >
             {dark ? (
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="5" />
                 <line x1="12" y1="1" x2="12" y2="3" />
                 <line x1="12" y1="21" x2="12" y2="23" />
@@ -71,45 +86,42 @@ export default function Header() {
                 <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
               </svg>
             ) : (
-              <svg
-                width="20"
-                height="20"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
             )}
           </button>
-          <Link
-            to="/login"
-            className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-surface border border-foreground text-foreground text-xs sm:text-sm font-bold whitespace-nowrap hover:bg-background"
-          >
-            تسجيل الدخول
-          </Link>
+          {userEmail ? (
+            <div className="relative hidden md:block">
+              <button
+                type="button"
+                onClick={() => setAccountOpen((o) => !o)}
+                aria-expanded={accountOpen}
+                className="px-3 py-2 rounded-lg border border-primary text-primary font-bold text-sm hover:bg-primary/10"
+              >
+                حسابي
+              </button>
+              {accountOpen && (
+                <div className="absolute left-0 mt-2 w-64 rounded-xl border border-border bg-surface shadow-lg p-4 z-50">
+                  <p className="font-extrabold">مرحبًا!</p>
+                  <p dir="ltr" className="text-left text-sm text-muted break-all mt-1">{userEmail}</p>
+                  <button type="button" onClick={logout} className="mt-3 w-full py-2 rounded-lg bg-primary text-white font-bold text-sm">تسجيل الخروج</button>
+                </div>
+              )}
+            </div>
+          ) : (
+            <Link to="/login" className="hidden md:block px-3 py-2 rounded-lg border border-primary text-primary font-bold text-sm hover:bg-primary/10">
+              تسجيل الدخول
+            </Link>
+          )}
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
+            aria-label="القائمة"
             aria-expanded={menuOpen}
-            className="md:hidden p-1.5 sm:p-2 rounded-lg border border-border hover:bg-background dark:hover:bg-[#202020] text-foreground dark:text-white"
+            className="md:hidden p-2 rounded-lg border border-border"
           >
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <line x1="3" y1="6" x2="21" y2="6" />
               <line x1="3" y1="12" x2="21" y2="12" />
               <line x1="3" y1="18" x2="21" y2="18" />
@@ -118,25 +130,28 @@ export default function Header() {
         </div>
       </div>
       {menuOpen && (
-        <nav className="md:hidden border-t border-border bg-surface">
-          <div className="flex flex-col px-4 py-2">
-            {NAV.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                onClick={() => setMenuOpen(false)}
-                className={({ isActive }) =>
-                  `py-3 text-sm font-semibold border-b border-border last:border-0 border-r-2 pr-3 ${
-                    isActive
-                      ? 'border-r-gold-700 dark:border-r-gold-400 text-gold-700 dark:text-gold-400'
-                      : 'border-r-transparent text-foreground dark:text-white'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </div>
+        <nav className="md:hidden border-t border-border bg-surface px-4 py-3 flex flex-col gap-1">
+          {NAV.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              onClick={() => setMenuOpen(false)}
+              className={({ isActive }) =>
+                `px-2 py-2 rounded-lg text-sm font-semibold ${isActive ? 'text-gold-700 dark:text-gold-400 bg-gold-700/10' : 'text-foreground dark:text-white'}`
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+          {userEmail ? (
+            <div className="mt-2 border-t border-border pt-3 px-2">
+              <p className="font-extrabold">مرحبًا!</p>
+              <p dir="ltr" className="text-left text-sm text-muted break-all mt-1">{userEmail}</p>
+              <button type="button" onClick={logout} className="mt-3 w-full py-2 rounded-lg bg-primary text-white font-bold text-sm">تسجيل الخروج</button>
+            </div>
+          ) : (
+            <Link to="/login" onClick={() => setMenuOpen(false)} className="mt-2 px-3 py-2 rounded-lg border border-primary text-primary font-bold text-sm text-center">تسجيل الدخول</Link>
+          )}
         </nav>
       )}
     </header>
