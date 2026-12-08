@@ -38,7 +38,7 @@ export default function Home() {
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-gradient-to-b from-[#04122b]/95 via-[#061a3c]/80 to-[#0b2a5b]/65 dark:from-black/95 dark:via-black/85 dark:to-black/70"
         />
-        <div className="relative max-w-7xl mx-auto px-4 py-14 sm:py-16 md:py-28 text-center">
+        <div className="relative max-w-7xl mx-auto px-6 sm:px-8 py-14 sm:py-16 md:py-28 text-center">
           <h1 className="font-display text-3xl sm:text-4xl md:text-6xl font-bold leading-tight drop-shadow-[0_2px_16px_rgba(0,0,0,0.7)]">
             عمرو عبد التواب
           </h1>
