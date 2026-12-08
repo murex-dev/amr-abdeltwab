@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 
+/* class-based dark mode: the theme toggle flips .dark on <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: 'Cairo', system-ui, sans-serif;
   --font-display: 'Amiri', serif;

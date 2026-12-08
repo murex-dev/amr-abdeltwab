@@ -22,7 +22,7 @@ export default function Header() {
     <header className="sticky top-0 z-40 bg-white dark:bg-[#171717] border-b border-[#e5e5e5] dark:border-[#292929] shadow-sm">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
         <Link to="/" className="flex items-center gap-3 shrink-0">
-          <img src={`${import.meta.env.BASE_URL}logo-amr.jpg`} alt="عمرو عبد التواب" className="h-10 md:h-12 w-auto" />
+          <img src={`${import.meta.env.BASE_URL}logo-amr.jpg`} alt="عمرو عبد التواب" className="h-10 md:h-12 w-auto dark:invert dark:mix-blend-screen" />
         </Link>
         <nav className="hidden md:flex items-center gap-6">
           {NAV.map((item) => (
