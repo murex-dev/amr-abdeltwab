@@ -29,11 +29,18 @@ export default function SeriesCard({ series, lessonCount }: Props) {
             src={series.cover_url}
             alt={series.title}
             loading="lazy"
-            className="w-full h-44 object-cover"
+            className="w-full h-36 sm:h-44 object-cover"
           />
         ) : (
-          <div className="w-full h-44 bg-[#0b2a5b] flex items-center justify-center px-4">
-            <span className="font-display text-2xl font-bold text-white text-center leading-snug">
+          <div className="relative w-full h-36 sm:h-44 overflow-hidden">
+            <img
+              src={`${import.meta.env.BASE_URL}sheikh-amr.jpg`}
+              alt={series.title}
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-[#0b2a5b]/75" aria-hidden="true" />
+            <span className="relative flex h-full items-center justify-center px-4 font-display text-xl sm:text-2xl font-bold text-white text-center leading-snug">
               {series.title}
             </span>
           </div>

@@ -19,9 +19,9 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-white dark:bg-[#171717] border-b border-[#e5e5e5] dark:border-[#292929] shadow-sm">
-      <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2 sm:gap-4">
         <Link to="/" className="flex items-center gap-3 shrink-0">
-          <img src={`${import.meta.env.BASE_URL}logo-amr.jpg`} alt="عمرو عبد التواب" className="h-10 md:h-12 w-auto dark:invert dark:mix-blend-screen" />
+          <img src={`${import.meta.env.BASE_URL}logo-amr.jpg`} alt="عمرو عبد التواب" className="h-9 sm:h-10 md:h-12 w-auto dark:invert dark:mix-blend-screen" />
         </Link>
         <nav className="hidden md:flex items-center gap-6">
           {NAV.map((item) => (
@@ -40,13 +40,13 @@ export default function Header() {
             </NavLink>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <NotificationBell />
           <button
             type="button"
             onClick={() => setDark((d) => !d)}
             aria-label={dark ? 'الوضع الفاتح' : 'الوضع الداكن'}
-            className="p-2 rounded-lg border border-[#e5e5e5] dark:border-[#292929] hover:bg-[#f8f9fa] dark:hover:bg-[#202020] text-[#171717] dark:text-white"
+            className="p-1.5 sm:p-2 rounded-lg border border-[#e5e5e5] dark:border-[#292929] hover:bg-[#f8f9fa] dark:hover:bg-[#202020] text-[#171717] dark:text-white"
           >
             {dark ? (
               <svg
@@ -88,7 +88,7 @@ export default function Header() {
           </button>
           <Link
             to="/login"
-            className="px-4 py-2 rounded-full bg-white border border-[#171717] text-[#171717] text-sm font-bold hover:bg-[#f8f9fa]"
+            className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white border border-[#171717] text-[#171717] text-xs sm:text-sm font-bold whitespace-nowrap hover:bg-[#f8f9fa]"
           >
             تسجيل الدخول
           </Link>
@@ -97,7 +97,7 @@ export default function Header() {
             onClick={() => setMenuOpen((o) => !o)}
             aria-label={menuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
             aria-expanded={menuOpen}
-            className="md:hidden p-2 rounded-lg border border-[#e5e5e5] dark:border-[#292929] hover:bg-[#f8f9fa] dark:hover:bg-[#202020] text-[#171717] dark:text-white"
+            className="md:hidden p-1.5 sm:p-2 rounded-lg border border-[#e5e5e5] dark:border-[#292929] hover:bg-[#f8f9fa] dark:hover:bg-[#202020] text-[#171717] dark:text-white"
           >
             <svg
               width="20"
