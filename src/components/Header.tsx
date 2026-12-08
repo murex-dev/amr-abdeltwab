@@ -18,7 +18,7 @@ export default function Header() {
   }, [dark]);
 
   return (
-    <header className="sticky top-0 z-40 bg-white dark:bg-[#171717] border-b border-[#e5e5e5] dark:border-[#292929] shadow-sm">
+    <header className="sticky top-0 z-40 bg-surface border-b border-border shadow-sm">
       <div className="max-w-7xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2 sm:gap-4">
         <Link to="/" className="flex items-center gap-3 shrink-0">
           <img src={`${import.meta.env.BASE_URL}logo-amr.jpg`} alt="عمرو عبد التواب" className="h-9 sm:h-10 md:h-12 w-auto dark:invert dark:mix-blend-screen" />
@@ -29,10 +29,10 @@ export default function Header() {
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `text-sm font-semibold transition-colors ${
+                `text-sm font-semibold transition-colors border-b-2 pb-1 ${
                   isActive
-                    ? 'text-[#8C6D1F]'
-                    : 'text-[#171717] dark:text-white hover:text-[#8C6D1F]'
+                    ? 'border-gold-700 dark:border-gold-400 text-gold-700 dark:text-gold-400'
+                    : 'border-transparent text-foreground dark:text-white hover:border-gold-700/50 hover:text-gold-700 dark:hover:text-gold-400'
                 }`
               }
             >
@@ -46,7 +46,7 @@ export default function Header() {
             type="button"
             onClick={() => setDark((d) => !d)}
             aria-label={dark ? 'الوضع الفاتح' : 'الوضع الداكن'}
-            className="p-1.5 sm:p-2 rounded-lg border border-[#e5e5e5] dark:border-[#292929] hover:bg-[#f8f9fa] dark:hover:bg-[#202020] text-[#171717] dark:text-white"
+            className="p-1.5 sm:p-2 rounded-lg border border-border hover:bg-background dark:hover:bg-[#202020] text-foreground dark:text-white"
           >
             {dark ? (
               <svg
@@ -88,7 +88,7 @@ export default function Header() {
           </button>
           <Link
             to="/login"
-            className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white border border-[#171717] text-[#171717] text-xs sm:text-sm font-bold whitespace-nowrap hover:bg-[#f8f9fa]"
+            className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-surface border border-foreground text-foreground text-xs sm:text-sm font-bold whitespace-nowrap hover:bg-background"
           >
             تسجيل الدخول
           </Link>
@@ -97,7 +97,7 @@ export default function Header() {
             onClick={() => setMenuOpen((o) => !o)}
             aria-label={menuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
             aria-expanded={menuOpen}
-            className="md:hidden p-1.5 sm:p-2 rounded-lg border border-[#e5e5e5] dark:border-[#292929] hover:bg-[#f8f9fa] dark:hover:bg-[#202020] text-[#171717] dark:text-white"
+            className="md:hidden p-1.5 sm:p-2 rounded-lg border border-border hover:bg-background dark:hover:bg-[#202020] text-foreground dark:text-white"
           >
             <svg
               width="20"
@@ -118,7 +118,7 @@ export default function Header() {
         </div>
       </div>
       {menuOpen && (
-        <nav className="md:hidden border-t border-[#e5e5e5] dark:border-[#292929] bg-white dark:bg-[#171717]">
+        <nav className="md:hidden border-t border-border bg-surface">
           <div className="flex flex-col px-4 py-2">
             {NAV.map((item) => (
               <NavLink
@@ -126,8 +126,10 @@ export default function Header() {
                 to={item.to}
                 onClick={() => setMenuOpen(false)}
                 className={({ isActive }) =>
-                  `py-3 text-sm font-semibold border-b border-[#f0f0f0] dark:border-[#292929] last:border-0 ${
-                    isActive ? 'text-[#8C6D1F]' : 'text-[#171717] dark:text-white'
+                  `py-3 text-sm font-semibold border-b border-border last:border-0 border-r-2 pr-3 ${
+                    isActive
+                      ? 'border-r-gold-700 dark:border-r-gold-400 text-gold-700 dark:text-gold-400'
+                      : 'border-r-transparent text-foreground dark:text-white'
                   }`
                 }
               >

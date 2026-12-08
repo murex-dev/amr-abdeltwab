@@ -5,7 +5,7 @@ export default function Setup() {
     <div className="max-w-2xl mx-auto px-4 py-16 text-center">
       <p className="font-display text-3xl sm:text-4xl font-bold">عمرو عبد التواب</p>
       <h1 className="mt-6 text-2xl font-extrabold">الموقع قيد الإعداد</h1>
-      <p className="mt-3 text-[#737373] leading-relaxed">
+      <p className="mt-3 text-muted leading-relaxed">
         لم تُضبط إعدادات قاعدة البيانات بعد. على مدير الموقع إضافة متغيرات
         البيئة التالية ثم إعادة النشر:
       </p>
@@ -16,7 +16,7 @@ export default function Setup() {
 {`VITE_SUPABASE_URL=https://<ref>.supabase.co
 VITE_SUPABASE_ANON_KEY=<publishable key>`}
       </pre>
-      <p className="mt-4 text-sm text-[#737373]">
+      <p className="mt-4 text-sm text-muted">
         تُضاف كـ GitHub Secrets بنفس الاسمين (انظر README)،
         أو في ملف <code dir="ltr">.env</code> محليًا.
       </p>
