@@ -191,3 +191,9 @@ create policy "own achievements are updatable"
   to authenticated
   using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
+
+-- حقول إضافية في profiles لحسابات المستخدمين الجدد
+-- (الهاتف اختياري، والجنس والدولة افتراضيًا ذكر / مصر)
+alter table public.profiles add column if not exists phone text;
+alter table public.profiles add column if not exists gender text;
+alter table public.profiles add column if not exists country text;
