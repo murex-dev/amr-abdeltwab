@@ -14,7 +14,7 @@ export default function Suggestions() {
     e.preventDefault();
     const client = getSupabase();
     if (!client) {
-      setError('الموقع غير مُهيأ بعد — لا يمكن إرسال الاقتراح الآن.');
+      setError('الخدمة غير مُهيَّأة بعد — لا يمكن إرسال الاقتراح الآن.');
       setStatus('error');
       return;
     }
@@ -43,7 +43,7 @@ export default function Suggestions() {
       <h1 className="text-2xl sm:text-3xl font-extrabold">الملاحظات والاقتراحات</h1>
       <span className="mt-2 block h-1 w-16 rounded-full bg-gold-700 dark:bg-gold-400" />
       <p className="text-muted mt-3">
-        رأيك يهمنا — أرسل ملاحظتك أو اقتراحك وسيصل إلى إدارة الموقع.
+        رأيك يهمنا — أرسل ملاحظتك أو اقتراحك وسيصل إلى الإدارة.
       </p>
 
       {status === 'sent' ? (
