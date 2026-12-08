@@ -115,16 +115,16 @@ export default function SeriesDetail() {
   const youtube = selected?.youtube_url ? youtubeId(selected.youtube_url) : null;
 
   useEffect(() => {
-    if (!telegramKey || !telegramRef.current) return;
+    if (!telegramKey || mode !== 'video' || !telegramRef.current) return;
     const container = telegramRef.current;
     container.innerHTML = '';
     const script = document.createElement('script');
     script.async = true;
-    script.src = 'https://telegram.org/js/telegram-widget.js?22';
+    script.src = 'https://telegram.org/js/telegram-widget.js?24';
     script.setAttribute('data-telegram-post', telegramKey);
     script.setAttribute('data-width', '100%');
     container.appendChild(script);
-  }, [telegramKey]);
+  }, [telegramKey, mode]);
 
   const total = lessons.length;
   const listenedCount = lessons.filter((l) => listened.has(l.id)).length;
@@ -149,7 +149,7 @@ export default function SeriesDetail() {
 
   async function handleToggleListened(lesson: Lesson) {
     if (!userId) {
-      setNotice('سجّل الدخول أولًا للانضمام إلى الدورة وتسجيل الاستماع.');
+      setNotice('تسجيل الاستماع يحتاج إلى تسجيل الدخول والانضمام إلى الدورة.');
       return;
     }
     if (!enrolled) {
@@ -253,7 +253,7 @@ export default function SeriesDetail() {
       </section>
 
       {notice && (
-        <p role="status" className="mt-4 rounded-2xl border border-[#e3d9bd] bg-[#FAF6ED] px-4 py-3 text-sm leading-relaxed">{notice}</p>
+        <p role="status" className="mt-4 rounded-2xl border border-[#e3d9bd] bg-[#FAF6ED] px-4 py-3 text-sm leading-relaxed">{notice} {!userId && (<> <Link to="/login" className="font-bold text-[#8C6D1F] underline">تسجيل الدخول</Link></>)}</p>
       )}
 
       {selected && (
@@ -276,7 +276,7 @@ export default function SeriesDetail() {
 
           <div className="mt-5">
             {telegram ? (
-              <div className={mode === 'audio' ? 'h-[96px] overflow-hidden rounded-2xl bg-white' : 'overflow-hidden rounded-2xl bg-white'}>
+              <div className={mode === 'audio' ? 'hidden' : 'overflow-hidden rounded-2xl bg-white'}>
                 <div ref={telegramRef} />
               </div>
             ) : youtube ? (
@@ -296,7 +296,7 @@ export default function SeriesDetail() {
           )}
 
           {telegram && mode === 'video' && (
-            <p className="mt-3 text-sm leading-relaxed text-[#5c5340]">التشغيل يتم داخل تضمين تيليجرام الرسمي؛ لا يوجد ملف صوتي منفصل لهذا الدرس. ملاحظة: تيليجرام يعرض هذا الفيديو بصورة مصغّرة فقط ولا يشغّله داخل الصفحة لأنه كبير، فاضغط «عرض في تيليجرام» للتشغيل.</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#5c5340]">التشغيل يتم داخل تضمين تيليجرام الرسمي؛ لا يوجد ملف صوتي منفصل لهذا الدرس. ملاحظة: تيليجرام يعرض هذا الفيديو بصورة مصغّرة فقط ولا يشغّله داخل الصفحة لأنه كبير، فاضغط «فتح في تيليجرام» للتشغيل.</p>
           )}
 
           <div className="mt-4 flex flex-wrap gap-2">
@@ -366,7 +366,7 @@ export default function SeriesDetail() {
                         ))}
                       </div>
                       {(!userId || !enrolled) && (
-                        <p className="mt-2 text-xs leading-relaxed text-[#5c5340]">سجّل الدخول وانضم إلى الدورة لتسجيل الاستماع.</p>
+                        <p className="mt-2 text-xs leading-relaxed text-[#5c5340]"><Link to="/login" className="font-bold text-[#8C6D1F] underline">سجّل الدخول</Link> وانضم إلى الدورة لتسجيل الاستماع.</p>
                       )}
                     </div>
                   </div>
