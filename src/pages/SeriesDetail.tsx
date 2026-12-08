@@ -64,7 +64,7 @@ export default function SeriesDetail() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-16 text-center">
         <p className="text-xl font-bold">السلسلة غير موجودة</p>
-        <p className="text-[#737373] mt-2">ربما حُذفت أو تغيّر رابطها.</p>
+        <p className="text-muted mt-2">ربما حُذفت أو تغيّر رابطها.</p>
         <Link to="/" className="inline-block mt-6 px-5 py-3 rounded-lg bg-[#0b2a5b] text-white font-bold">
           العودة للرئيسية
         </Link>
@@ -84,7 +84,7 @@ export default function SeriesDetail() {
         </span>
       )}
       {series.description && (
-        <p className="mt-3 text-[#737373] leading-relaxed">{series.description}</p>
+        <p className="mt-3 text-muted leading-relaxed">{series.description}</p>
       )}
 
       <h2 className="mt-10 mb-4 text-xl font-extrabold">
@@ -92,16 +92,16 @@ export default function SeriesDetail() {
       </h2>
 
       {lessons.length === 0 ? (
-        <div className="text-center py-12 border border-dashed border-[#e5e5e5] dark:border-[#292929] rounded-xl">
+        <div className="text-center py-12 border border-dashed border-border rounded-xl">
           <p className="font-bold">لا توجد دروس في هذه السلسلة بعد</p>
-          <p className="text-[#737373] mt-2">ستظهر الدروس هنا فور إضافتها.</p>
+          <p className="text-muted mt-2">ستظهر الدروس هنا فور إضافتها.</p>
         </div>
       ) : (
         <ol className="space-y-3">
           {lessons.map((lesson, i) => (
             <li
               key={lesson.id}
-              className="bg-white dark:bg-[#171717] rounded-xl border border-[#e5e5e5] dark:border-[#292929] p-4"
+              className="bg-surface rounded-xl border border-border p-4"
             >
               <div className="flex items-start gap-3">
                 <span className="shrink-0 w-8 h-8 rounded-full bg-[#0b2a5b] text-white flex items-center justify-center font-bold text-sm">
@@ -122,7 +122,7 @@ export default function SeriesDetail() {
                       </a>
                     ))}
                     {lessonLinks(lesson).length === 0 && (
-                      <span className="text-sm text-[#737373]">
+                      <span className="text-sm text-muted">
                         روابط المشاهدة ستُضاف قريبًا.
                       </span>
                     )}

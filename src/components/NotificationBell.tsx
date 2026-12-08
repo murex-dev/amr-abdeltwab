@@ -74,7 +74,7 @@ export default function NotificationBell() {
           setOpen((o) => !o);
           if (!open) markAllRead();
         }}
-        className="relative p-2 rounded-lg border border-[#e5e5e5] dark:border-[#292929] hover:bg-[#f8f9fa] dark:hover:bg-[#202020] text-[#171717] dark:text-white"
+        className="relative p-2 rounded-lg border border-border hover:bg-background dark:hover:bg-[#202020] text-foreground dark:text-white"
       >
         <svg
           width="20"
@@ -98,12 +98,12 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div className="absolute left-0 mt-2 w-80 max-w-[90vw] bg-white dark:bg-[#171717] border border-[#e5e5e5] dark:border-[#292929] rounded-xl shadow-lg overflow-hidden z-50">
-          <p className="px-4 py-3 font-bold border-b border-[#e5e5e5] dark:border-[#292929]">
+        <div className="absolute left-0 mt-2 w-80 max-w-[90vw] bg-surface border border-border rounded-xl shadow-lg overflow-hidden z-50">
+          <p className="px-4 py-3 font-bold border-b border-border">
             الإشعارات
           </p>
           {items.length === 0 ? (
-            <p className="px-4 py-6 text-sm text-[#737373] text-center">
+            <p className="px-4 py-6 text-sm text-muted text-center">
               لا توجد إشعارات بعد.
             </p>
           ) : (
@@ -111,17 +111,17 @@ export default function NotificationBell() {
               {items.map((n) => (
                 <li
                   key={n.id}
-                  className="px-4 py-3 border-b border-[#f0f0f0] dark:border-[#222222] last:border-0"
+                  className="px-4 py-3 border-b border-border dark:border-[#222222] last:border-0"
                 >
                   {n.link ? (
-                    <a href={n.link} className="font-semibold hover:text-[#8C6D1F]">
+                    <a href={n.link} className="font-semibold hover:text-gold-700 dark:hover:text-gold-400">
                       {n.title}
                     </a>
                   ) : (
                     <span className="font-semibold">{n.title}</span>
                   )}
                   {n.body && (
-                    <p className="text-sm text-[#737373] mt-1">{n.body}</p>
+                    <p className="text-sm text-muted mt-1">{n.body}</p>
                   )}
                 </li>
               ))}

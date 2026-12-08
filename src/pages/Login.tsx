@@ -36,7 +36,7 @@ export default function Login() {
       <h1 className="text-2xl sm:text-3xl font-extrabold text-center">تسجيل الدخول</h1>
       <form
         onSubmit={submit}
-        className="mt-8 bg-white dark:bg-[#171717] rounded-xl border border-[#e5e5e5] dark:border-[#292929] p-6 space-y-4"
+        className="mt-8 bg-surface rounded-xl border border-border p-6 space-y-4"
       >
         <div>
           <label htmlFor="login-email" className="block font-bold mb-1">
@@ -49,7 +49,7 @@ export default function Login() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full px-4 py-3 rounded-lg border border-[#e5e5e5] dark:border-[#292929] bg-transparent outline-none focus:border-[#2563eb]"
+            className="w-full px-4 py-3 rounded-lg border border-border bg-transparent outline-none focus:border-gold-700 dark:focus:border-gold-400"
           />
         </div>
         <div>
@@ -63,7 +63,7 @@ export default function Login() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className="w-full px-4 py-3 rounded-lg border border-[#e5e5e5] dark:border-[#292929] bg-transparent outline-none focus:border-[#2563eb]"
+            className="w-full px-4 py-3 rounded-lg border border-border bg-transparent outline-none focus:border-gold-700 dark:focus:border-gold-400"
           />
         </div>
         {error && <p className="text-sm font-semibold text-[#dc2626]">{error}</p>}

@@ -22,7 +22,7 @@ export default function SeriesCard({ series, lessonCount }: Props) {
   };
 
   return (
-    <article className="bg-white dark:bg-[#171717] rounded-xl border border-[#e5e5e5] dark:border-[#292929] overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+    <article className="bg-surface rounded-xl border border-border overflow-hidden shadow-sm hover:shadow-md hover:border-gold-700/50 dark:hover:border-gold-400/50 transition">
       <Link to={`/series/${series.slug}`}>
         {series.cover_url ? (
           <img
@@ -49,23 +49,23 @@ export default function SeriesCard({ series, lessonCount }: Props) {
       <div className="p-4">
         <div className="flex items-start justify-between gap-2">
           <Link to={`/series/${series.slug}`}>
-            <h3 className="font-bold text-lg leading-snug hover:text-[#8C6D1F]">
+            <h3 className="font-bold text-lg leading-snug hover:text-gold-700 dark:hover:text-gold-400">
               {series.title}
             </h3>
           </Link>
           {series.is_new && (
-            <span className="shrink-0 text-xs font-bold px-2 py-1 rounded-full bg-[#8C6D1F] text-white">
+            <span className="shrink-0 text-xs font-bold px-2 py-1 rounded-full bg-gold-700 text-white">
               جديد
             </span>
           )}
         </div>
         {series.description && (
-          <p className="mt-2 text-sm text-[#737373] line-clamp-2">
+          <p className="mt-2 text-sm text-muted line-clamp-2">
             {series.description}
           </p>
         )}
         <div className="mt-3 flex items-center justify-between">
-          <span className="text-sm text-[#737373]">
+          <span className="text-sm text-muted">
             {lessonCount !== undefined
               ? `${lessonCount} محاضرة`
               : 'محاضرات السلسلة'}
@@ -73,7 +73,7 @@ export default function SeriesCard({ series, lessonCount }: Props) {
           <button
             type="button"
             onClick={share}
-            className="text-sm font-semibold text-[#8C6D1F] hover:underline"
+            className="text-sm font-semibold text-gold-700 dark:text-gold-400 hover:underline"
           >
             مشاركة السلسلة
           </button>

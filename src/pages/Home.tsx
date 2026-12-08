@@ -54,7 +54,7 @@ export default function Home() {
       {/* Series grid */}
       <section className="max-w-7xl mx-auto px-4 py-10">
         <h2 className="text-xl sm:text-2xl font-extrabold">السلاسل العلمية</h2>
-        <span className="mt-2 block h-1 w-16 rounded-full bg-[#8C6D1F]" />
+        <span className="mt-2 block h-1 w-16 rounded-full bg-gold-700" />
         <div className="mt-6 mb-6 flex">
           <div className="w-full max-w-xl">
             <SearchBar
@@ -75,9 +75,9 @@ export default function Home() {
             ))}
           </div>
         ) : series.length === 0 ? (
-          <div className="text-center py-16 border border-dashed border-[#e5e5e5] dark:border-[#292929] rounded-xl">
+          <div className="text-center py-16 border border-dashed border-border rounded-xl">
             <p className="text-lg font-bold">لا توجد سلاسل بعد</p>
-            <p className="text-[#737373] mt-2">
+            <p className="text-muted mt-2">
               {query.trim()
                 ? 'جرّب كلمة بحث مختلفة.'
                 : 'ستظهر السلاسل هنا فور إضافتها من قاعدة البيانات.'}
@@ -94,9 +94,9 @@ export default function Home() {
 
       {/* About teaser */}
       <section className="max-w-7xl mx-auto px-4 pb-10">
-        <div className="bg-[#FAF6ED] dark:bg-[#171717] rounded-xl border border-[#e5e5e5] dark:border-[#292929] p-6 md:p-8 text-center">
+        <div className="bg-[#FAF6ED] dark:bg-[#221d12] rounded-xl border border-gold-700/25 dark:border-gold-400/25 p-6 md:p-8 text-center">
           <h2 className="text-xl sm:text-2xl font-extrabold">عن الشيخ عمرو عبد التواب</h2>
-          <p className="text-[#737373] mt-2">
+          <p className="text-muted mt-2">
             تعرّف على الشيخ ومسيرته العلمية والدعوية.
           </p>
         </div>

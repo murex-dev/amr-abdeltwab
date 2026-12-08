@@ -30,7 +30,8 @@ export default function Achievements() {
     return (
       <div className="max-w-4xl mx-auto px-4 py-16 text-center">
         <h1 className="text-2xl sm:text-3xl font-extrabold">الإنجازات</h1>
-        <p className="text-[#737373] mt-3">
+        <span className="mt-2 block h-1 w-16 rounded-full bg-gold-700 dark:bg-gold-400 mx-auto" />
+        <p className="text-muted mt-3">
           سجّل الدخول لمتابعة تقدّمك في السلاسل وإنجازاتك.
         </p>
         <Link
@@ -46,9 +47,10 @@ export default function Achievements() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
       <h1 className="text-2xl sm:text-3xl font-extrabold">إنجازاتك</h1>
-      <div className="mt-6 text-center py-12 border border-dashed border-[#e5e5e5] dark:border-[#292929] rounded-xl">
+      <span className="mt-2 block h-1 w-16 rounded-full bg-gold-700 dark:bg-gold-400" />
+      <div className="mt-6 text-center py-12 border border-dashed border-border rounded-xl">
         <p className="font-bold">لا إنجازات بعد</p>
-        <p className="text-[#737373] mt-2">
+        <p className="text-muted mt-2">
           ابدأ سلسلة من الرئيسية وسيظهر تقدّمك هنا.
         </p>
         <Link to="/" className="inline-block mt-4 font-bold text-[#2563eb]">

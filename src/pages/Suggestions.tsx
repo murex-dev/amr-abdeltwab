@@ -41,7 +41,8 @@ export default function Suggestions() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-10">
       <h1 className="text-2xl sm:text-3xl font-extrabold">الملاحظات والاقتراحات</h1>
-      <p className="text-[#737373] mt-3">
+      <span className="mt-2 block h-1 w-16 rounded-full bg-gold-700 dark:bg-gold-400" />
+      <p className="text-muted mt-3">
         رأيك يهمنا — أرسل ملاحظتك أو اقتراحك وسيصل إلى إدارة الموقع.
       </p>
 
@@ -52,7 +53,7 @@ export default function Suggestions() {
       ) : (
         <form
           onSubmit={submit}
-          className="mt-6 bg-white dark:bg-[#171717] rounded-xl border border-[#e5e5e5] dark:border-[#292929] p-6 space-y-4"
+          className="mt-6 bg-surface rounded-xl border border-border p-6 space-y-4"
         >
           <div>
             <label htmlFor="sugg-name" className="block font-bold mb-1">
@@ -64,7 +65,7 @@ export default function Suggestions() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               maxLength={100}
-              className="w-full px-4 py-3 rounded-lg border border-[#e5e5e5] dark:border-[#292929] bg-transparent outline-none focus:border-[#2563eb]"
+              className="w-full px-4 py-3 rounded-lg border border-border bg-transparent outline-none focus:border-gold-700 dark:focus:border-gold-400"
             />
           </div>
           <div>
@@ -78,7 +79,7 @@ export default function Suggestions() {
               maxLength={2000}
               rows={6}
               required
-              className="w-full px-4 py-3 rounded-lg border border-[#e5e5e5] dark:border-[#292929] bg-transparent outline-none focus:border-[#2563eb] resize-y"
+              className="w-full px-4 py-3 rounded-lg border border-border bg-transparent outline-none focus:border-gold-700 dark:focus:border-gold-400 resize-y"
             />
           </div>
           {status === 'error' && (
