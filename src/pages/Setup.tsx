@@ -4,16 +4,16 @@ export default function Setup() {
   return (
     <div className="max-w-2xl mx-auto px-4 py-16 text-center">
       <p className="font-display text-3xl sm:text-4xl font-bold">عمرو عبد التواب</p>
-      <h1 className="mt-6 text-2xl font-extrabold">الموقع قيد الإعداد</h1>
+      <h1 className="mt-6 text-2xl font-extrabold">قيد الإعداد</h1>
       <p className="mt-3 text-muted leading-relaxed">
-        لم تُضبط إعدادات قاعدة البيانات بعد. على مدير الموقع إضافة متغيرات
+        لم تُضبط إعدادات قاعدة البيانات بعد. على المدير إضافة متغيرات
         البيئة التالية ثم إعادة النشر:
       </p>
       <pre
         dir="ltr"
         className="mt-6 text-left bg-[#171717] text-white rounded-xl p-4 text-sm overflow-x-auto"
       >
-{`VITE_SUPABASE_URL=https://<ref>.supabase.co
+        {`VITE_SUPABASE_URL=https://<ref>.supabase.co
 VITE_SUPABASE_ANON_KEY=<publishable key>`}
       </pre>
       <p className="mt-4 text-sm text-muted">
