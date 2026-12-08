@@ -42,12 +42,12 @@ export default function SeriesCard({ series, lessonCount }: Props) {
       <div className="p-4">
         <div className="flex items-start justify-between gap-2">
           <Link to={`/series/${series.slug}`}>
-            <h3 className="font-bold text-lg leading-snug hover:text-[#2563eb]">
+            <h3 className="font-bold text-lg leading-snug hover:text-[#8C6D1F]">
               {series.title}
             </h3>
           </Link>
           {series.is_new && (
-            <span className="shrink-0 text-xs font-bold px-2 py-1 rounded-full bg-[#c9a227] text-white">
+            <span className="shrink-0 text-xs font-bold px-2 py-1 rounded-full bg-[#8C6D1F] text-white">
               جديد
             </span>
           )}
@@ -66,7 +66,7 @@ export default function SeriesCard({ series, lessonCount }: Props) {
           <button
             type="button"
             onClick={share}
-            className="text-sm font-semibold text-[#2563eb] hover:underline"
+            className="text-sm font-semibold text-[#8C6D1F] hover:underline"
           >
             مشاركة السلسلة
           </button>
