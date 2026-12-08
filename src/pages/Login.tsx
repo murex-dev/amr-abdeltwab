@@ -14,7 +14,7 @@ export default function Login() {
     e.preventDefault();
     const client = getSupabase();
     if (!client) {
-      setError('الموقع غير مُهيأ بعد.');
+      setError('الخدمة غير مُهيَّأة بعد.');
       return;
     }
     setBusy(true);
