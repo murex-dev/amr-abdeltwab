@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import SeriesCard from '../components/SeriesCard';
 import SearchBar from '../components/SearchBar';
 import { fetchSeries, searchSeries, type Series } from '../lib/series';
@@ -30,7 +29,7 @@ export default function Home() {
       <section className="bg-gradient-to-l from-[#0b2a5b] to-[#123b7a] text-white">
         <div className="max-w-7xl mx-auto px-4 py-16 md:py-20 text-center">
           <h1 className="font-display text-4xl md:text-6xl font-bold leading-tight">
-            الشيخ عمرو عبد التواب
+            عمرو عبد التواب
           </h1>
           <p className="mt-4 text-lg md:text-xl text-[#c9a227] font-semibold">
             مكتبة شاملة لمحاضرات وخطب الشيخ عمرو عبد التواب
@@ -38,15 +37,22 @@ export default function Home() {
           <p className="mt-3 text-white/80 max-w-2xl mx-auto">
             وَإِنَّهَا لَشِرْعَةُ السَّمَاءِ؛ غَيِّرْ نَفْسَكَ تُغَيِّرِ التَّارِيخَ
           </p>
-          <div className="mt-8">
-            <SearchBar value={query} onChange={setQuery} />
-          </div>
         </div>
       </section>
 
       {/* Series grid */}
       <section className="max-w-7xl mx-auto px-4 py-10">
-        <h2 className="text-2xl font-extrabold mb-6">السلاسل العلمية</h2>
+        <h2 className="text-2xl font-extrabold">السلاسل العلمية</h2>
+        <span className="mt-2 block h-1 w-16 rounded-full bg-[#8C6D1F]" />
+        <div className="mt-6 mb-6 flex">
+          <div className="w-full max-w-xl">
+            <SearchBar
+              value={query}
+              onChange={setQuery}
+              placeholder="ابحث في السلاسل العلمية"
+            />
+          </div>
+        </div>
 
         {loading ? (
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -77,19 +83,11 @@ export default function Home() {
 
       {/* About teaser */}
       <section className="max-w-7xl mx-auto px-4 pb-10">
-        <div className="bg-white dark:bg-[#171717] rounded-xl border border-[#e5e5e5] dark:border-[#292929] p-6 md:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-extrabold">عن الشيخ عمرو عبد التواب</h2>
-            <p className="text-[#737373] mt-2">
-              تعرّف على الشيخ ومسيرته العلمية والدعوية.
-            </p>
-          </div>
-          <Link
-            to="/about"
-            className="shrink-0 px-5 py-3 rounded-lg bg-[#0b2a5b] text-white font-bold hover:bg-[#123b7a]"
-          >
-            اقرأ المزيد
-          </Link>
+        <div className="bg-[#FAF6ED] dark:bg-[#171717] rounded-xl border border-[#e5e5e5] dark:border-[#292929] p-6 md:p-8 text-center">
+          <h2 className="text-2xl font-extrabold">عن الشيخ عمرو عبد التواب</h2>
+          <p className="text-[#737373] mt-2">
+            تعرّف على الشيخ ومسيرته العلمية والدعوية.
+          </p>
         </div>
       </section>
     </div>
