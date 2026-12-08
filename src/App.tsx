@@ -5,7 +5,6 @@ import Home from './pages/Home';
 import SeriesDetail from './pages/SeriesDetail';
 import About from './pages/About';
 import Achievements from './pages/Achievements';
-import Accounting from './pages/Accounting';
 import Suggestions from './pages/Suggestions';
 import Login from './pages/Login';
 import Setup from './pages/Setup';
@@ -31,7 +30,6 @@ export default function App() {
           <Route path="/series/:slug" element={<SeriesDetail />} />
           <Route path="/about" element={<About />} />
           <Route path="/achievements" element={<Achievements />} />
-          <Route path="/accounting" element={<Accounting />} />
           <Route path="/suggestions" element={<Suggestions />} />
           <Route path="/login" element={<Login />} />
           <Route path="/setup" element={<Setup />} />

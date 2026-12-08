@@ -4,7 +4,6 @@ import NotificationBell from './NotificationBell';
 
 const NAV = [
   { to: '/achievements', label: 'الإنجازات' },
-  { to: '/accounting', label: 'جدول المحاسبة' },
   { to: '/suggestions', label: 'الملاحظات والاقتراحات' },
 ];
 
