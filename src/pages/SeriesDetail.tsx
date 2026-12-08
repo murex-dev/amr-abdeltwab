@@ -291,12 +291,12 @@ export default function SeriesDetail() {
           {telegram && mode === 'audio' && (
             <div className="mt-3 flex flex-col gap-1 rounded-2xl border border-[#e3d9bd] bg-white px-4 py-3">
               <p className="font-bold">{selected.title}</p>
-              <p className="text-sm leading-relaxed text-[#5c5340]">وضع الصوت فقط — التشغيل مستمر داخل تضمين تيليجرام، والفيديو مطوي. للتحكم في الإيقاف أو التقديم، عُد إلى وضع الفيديو.</p>
+              <p className="text-sm leading-relaxed text-[#5c5340]">وضع الصوت فقط — الفيديو مطوي. لا يوجد ملف صوتي منفصل، وتضمين تيليجرام لا يشغّل وسائط هذا الدرس داخل الصفحة، فالتشغيل يتم من تيليجرام.</p>
             </div>
           )}
 
           {telegram && mode === 'video' && (
-            <p className="mt-3 text-sm leading-relaxed text-[#5c5340]">التشغيل يتم داخل تضمين تيليجرام الرسمي؛ لا يوجد ملف صوتي منفصل لهذا الدرس، وأزرار التشغيل والإيقاف والصوت داخل مشغّل تيليجرام.</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#5c5340]">التشغيل يتم داخل تضمين تيليجرام الرسمي؛ لا يوجد ملف صوتي منفصل لهذا الدرس. ملاحظة: تيليجرام يعرض هذا الفيديو بصورة مصغّرة فقط ولا يشغّله داخل الصفحة لأنه كبير، فاضغط «عرض في تيليجرام» للتشغيل.</p>
           )}
 
           <div className="mt-4 flex flex-wrap gap-2">
