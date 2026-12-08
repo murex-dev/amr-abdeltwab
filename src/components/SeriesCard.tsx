@@ -1,0 +1,77 @@
+import { Link } from 'react-router-dom';
+import type { Series } from '../lib/series';
+
+type Props = {
+  series: Series;
+  lessonCount?: number;
+};
+
+export default function SeriesCard({ series, lessonCount }: Props) {
+  const share = async () => {
+    const url = `${window.location.origin}/series/${series.slug}`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: series.title, url });
+      } catch {
+        /* user cancelled */
+      }
+    } else {
+      await navigator.clipboard.writeText(url);
+      alert('تم نسخ رابط السلسلة');
+    }
+  };
+
+  return (
+    <article className="bg-white dark:bg-[#171717] rounded-xl border border-[#e5e5e5] dark:border-[#292929] overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+      <Link to={`/series/${series.slug}`}>
+        {series.cover_url ? (
+          <img
+            src={series.cover_url}
+            alt={series.title}
+            loading="lazy"
+            className="w-full h-44 object-cover"
+          />
+        ) : (
+          <div className="w-full h-44 bg-[#0b2a5b] flex items-center justify-center px-4">
+            <span className="font-display text-2xl font-bold text-white text-center leading-snug">
+              {series.title}
+            </span>
+          </div>
+        )}
+      </Link>
+      <div className="p-4">
+        <div className="flex items-start justify-between gap-2">
+          <Link to={`/series/${series.slug}`}>
+            <h3 className="font-bold text-lg leading-snug hover:text-[#2563eb]">
+              {series.title}
+            </h3>
+          </Link>
+          {series.is_new && (
+            <span className="shrink-0 text-xs font-bold px-2 py-1 rounded-full bg-[#c9a227] text-white">
+              جديد
+            </span>
+          )}
+        </div>
+        {series.description && (
+          <p className="mt-2 text-sm text-[#737373] line-clamp-2">
+            {series.description}
+          </p>
+        )}
+        <div className="mt-3 flex items-center justify-between">
+          <span className="text-sm text-[#737373]">
+            {lessonCount !== undefined
+              ? `${lessonCount} محاضرة`
+              : 'محاضرات السلسلة'}
+          </span>
+          <button
+            type="button"
+            onClick={share}
+            className="text-sm font-semibold text-[#2563eb] hover:underline"
+          >
+            مشاركة السلسلة
+          </button>
+        </div>
+      </div>
+    </article>
+  );
+}
