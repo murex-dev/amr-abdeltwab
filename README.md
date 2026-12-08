@@ -32,6 +32,11 @@ VITE_SUPABASE_ANON_KEY=<publishable key>
 ## النشر (GitHub Pages)
 
 كل push على `main` يشغّل `deploy-pages.yml` فيبني المشروع وينشر `dist/` على GitHub Pages.
+
+- `vite.config.ts` يستخدم `base: '/amr-abdeltwab/'` (مسار الريبو على GitHub Pages).
+  لو اتغيّر اسم الريبو أو اتضاف دومين مخصّص، لازم يتحدّث معه.
+- `npm run build` بينشئ `dist/404.html` نسخة من `index.html` (سكربت `postbuild`)،
+  عشان فتح لينك مباشر زي `/series/:slug` أو عمل refresh ما يرجعش 404 من Pages.
 قبل أول نشر، فعّل Pages من إعدادات الريبو (Source: GitHub Actions)،
 وأضف الـ Secrets في الريبو: `VITE_SUPABASE_URL` و `VITE_SUPABASE_ANON_KEY`.
 
