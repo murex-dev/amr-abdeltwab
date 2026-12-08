@@ -5,15 +5,26 @@ import { getSupabase } from '../lib/supabase';
 
 const NAV = [
   { to: '/achievements', label: 'الإنجازات' },
-  { to: '/accountability', label: 'جدول المحاسبة' },
   { to: '/suggestions', label: 'الملاحظات والاقتراحات' },
 ];
 
+const THEME_KEY = 'amr-theme';
+
+/** الوضع المحفوظ من زيارة سابقة، وإلا الوضع اللي index.html طبّقه. */
+function readSavedTheme(): boolean {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'dark') return true;
+    if (saved === 'light') return false;
+  } catch {
+    // Storage disabled: fall through to whatever <html> already carries.
+  }
+  return document.documentElement.classList.contains('dark');
+}
+
 /** الترويسة: تعرض «حسابي» بدلًا من زر الدخول عند تسجيل الدخول. */
 export default function Header() {
-  const [dark, setDark] = useState(
-    () => document.documentElement.classList.contains('dark'),
-  );
+  const [dark, setDark] = useState(readSavedTheme);
   const [menuOpen, setMenuOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [userEmail, setUserEmail] = useState<string | null>(null);
@@ -21,6 +32,11 @@ export default function Header() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
+    try {
+      localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+    } catch {
+      // Storage disabled (private mode): the theme still works for this visit.
+    }
   }, [dark]);
 
   useEffect(() => {

@@ -6,7 +6,6 @@
 @theme {
   --font-sans: 'Cairo', system-ui, sans-serif;
   --font-display: 'Amiri', serif;
-
   --color-navy-950: #071c3d;
   --color-navy-900: #0b2a5b;
   --color-navy-800: #123b7a;
@@ -21,6 +20,7 @@
   --color-muted: #737373;
   --color-border: #e5e5e5;
   --color-accent: #2563eb;
+  --color-primary: #1a4b96;
   --color-success: #16a34a;
   --color-warning: #d97706;
   --color-error: #dc2626;
