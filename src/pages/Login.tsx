@@ -135,6 +135,8 @@ export default function Login() {
   const title = mode === 'signup' ? 'إنشاء حساب جديد' : mode === 'forgot' ? 'استعادة كلمة المرور' : mode === 'recovery' ? 'تعيين كلمة مرور جديدة' : 'تسجيل الدخول';
   const inputClass = 'w-full px-4 py-3 rounded-lg border border-border bg-transparent outline-none focus:border-primary';
   const labelClass = 'block font-bold mb-1';
+  // لون خلفية صريح للأزرار الرئيسية حتى تبقى ظاهرة بوضوح على كل العروض، بدل الاعتماد على رمز السمة وحده.
+  const submitClass = 'block w-full py-3 rounded-lg bg-[#0b2a5b] hover:bg-[#123b7a] text-white font-bold disabled:opacity-50';
 
   return (
     <div className="max-w-md mx-auto px-4 py-16">
@@ -153,7 +155,7 @@ export default function Login() {
             <label htmlFor="login-password" className={labelClass}>كلمة المرور</label>
             <input id="login-password" type="password" dir="ltr" value={password} onChange={(e) => setPassword(e.target.value)} required className={inputClass} autoComplete="current-password" />
           </div>
-          <button type="submit" disabled={busy} className="w-full py-3 rounded-lg bg-primary text-white font-bold disabled:opacity-50">
+          <button type="submit" disabled={busy} className={submitClass}>
             {busy ? 'جارٍ تسجيل الدخول…' : 'تسجيل الدخول'}
           </button>
           <div className="flex items-center justify-between pt-1 text-sm">
@@ -200,7 +202,7 @@ export default function Login() {
               </select>
             </div>
           </div>
-          <button type="submit" disabled={busy} className="w-full py-3 rounded-lg bg-primary text-white font-bold disabled:opacity-50">
+          <button type="submit" disabled={busy} className={submitClass}>
             {busy ? 'جارٍ إنشاء الحساب…' : 'إنشاء الحساب'}
           </button>
           <p className="text-center text-sm">
@@ -217,7 +219,7 @@ export default function Login() {
             <label htmlFor="forgot-email" className={labelClass}>البريد الإلكتروني</label>
             <input id="forgot-email" type="email" dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} required className={inputClass} autoComplete="email" />
           </div>
-          <button type="submit" disabled={busy} className="w-full py-3 rounded-lg bg-primary text-white font-bold disabled:opacity-50">
+          <button type="submit" disabled={busy} className={submitClass}>
             {busy ? 'جارٍ الإرسال…' : 'إرسال رابط الاستعادة'}
           </button>
           <p className="text-center text-sm">
@@ -236,7 +238,7 @@ export default function Login() {
             <label htmlFor="recovery-confirm-password" className={labelClass}>تأكيد كلمة المرور</label>
             <input id="recovery-confirm-password" type="password" dir="ltr" value={confirmNewPassword} onChange={(e) => setConfirmNewPassword(e.target.value)} required minLength={6} className={inputClass} autoComplete="new-password" />
           </div>
-          <button type="submit" disabled={busy} className="w-full py-3 rounded-lg bg-primary text-white font-bold disabled:opacity-50">
+          <button type="submit" disabled={busy} className={submitClass}>
             {busy ? 'جارٍ الحفظ…' : 'حفظ كلمة المرور الجديدة'}
           </button>
         </form>
