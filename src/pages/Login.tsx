@@ -33,7 +33,7 @@ export default function Login() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-16">
-      <h1 className="text-3xl font-extrabold text-center">تسجيل الدخول</h1>
+      <h1 className="text-2xl sm:text-3xl font-extrabold text-center">تسجيل الدخول</h1>
       <form
         onSubmit={submit}
         className="mt-8 bg-white dark:bg-[#171717] rounded-xl border border-[#e5e5e5] dark:border-[#292929] p-6 space-y-4"

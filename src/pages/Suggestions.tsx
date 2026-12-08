@@ -40,7 +40,7 @@ export default function Suggestions() {
 
   return (
     <div className="max-w-2xl mx-auto px-4 py-10">
-      <h1 className="text-3xl font-extrabold">الملاحظات والاقتراحات</h1>
+      <h1 className="text-2xl sm:text-3xl font-extrabold">الملاحظات والاقتراحات</h1>
       <p className="text-[#737373] mt-3">
         رأيك يهمنا — أرسل ملاحظتك أو اقتراحك وسيصل إلى إدارة الموقع.
       </p>

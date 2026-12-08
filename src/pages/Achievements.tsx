@@ -29,7 +29,7 @@ export default function Achievements() {
   if (!signedIn) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-16 text-center">
-        <h1 className="text-3xl font-extrabold">الإنجازات</h1>
+        <h1 className="text-2xl sm:text-3xl font-extrabold">الإنجازات</h1>
         <p className="text-[#737373] mt-3">
           سجّل الدخول لمتابعة تقدّمك في السلاسل وإنجازاتك.
         </p>
@@ -45,7 +45,7 @@ export default function Achievements() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-10">
-      <h1 className="text-3xl font-extrabold">إنجازاتك</h1>
+      <h1 className="text-2xl sm:text-3xl font-extrabold">إنجازاتك</h1>
       <div className="mt-6 text-center py-12 border border-dashed border-[#e5e5e5] dark:border-[#292929] rounded-xl">
         <p className="font-bold">لا إنجازات بعد</p>
         <p className="text-[#737373] mt-2">
