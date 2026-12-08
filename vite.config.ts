@@ -1,8 +1,11 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// base: './' — required for GitHub Pages (project site under a sub-path).
+// base: absolute sub-path, required for GitHub Pages project sites.
+// A relative base ('./') breaks deep links: Pages serves 404.html at the
+// requested path, so './assets/...' would resolve under /series/... and the
+// page would load with no JS. Keep this in sync with the repo name.
 export default defineConfig({
-  base: './',
+  base: '/amr-abdeltwab/',
   plugins: [react()],
 });
