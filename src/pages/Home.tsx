@@ -26,15 +26,26 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="bg-gradient-to-l from-[#0b2a5b] to-[#123b7a] text-white">
-        <div className="max-w-7xl mx-auto px-4 py-16 md:py-20 text-center">
-          <h1 className="font-display text-4xl md:text-6xl font-bold leading-tight">
+      <section className="relative isolate overflow-hidden bg-[#0b2a5b] text-white">
+        <img
+          src={`${import.meta.env.BASE_URL}hero-night.jpg`}
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 -z-20 h-full w-full scale-105 object-cover object-[50%_32%]"
+        />
+        {/* ظل من فوق: أغمق عند العنوان وأخف ناحية أسفل الصورة */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-gradient-to-b from-[#04122b]/95 via-[#061a3c]/80 to-[#0b2a5b]/65 dark:from-black/95 dark:via-black/85 dark:to-black/70"
+        />
+        <div className="relative max-w-7xl mx-auto px-4 py-20 md:py-28 text-center">
+          <h1 className="font-display text-4xl md:text-6xl font-bold leading-tight drop-shadow-[0_2px_16px_rgba(0,0,0,0.7)]">
             عمرو عبد التواب
           </h1>
-          <p className="mt-4 text-lg md:text-xl text-[#c9a227] font-semibold">
+          <p className="mt-4 text-lg md:text-xl text-[#d9b64a] font-semibold [text-shadow:0_1px_12px_rgba(0,0,0,0.9)]">
             مكتبة شاملة لمحاضرات وخطب الشيخ عمرو عبد التواب
           </p>
-          <p className="mt-3 text-white/80 max-w-2xl mx-auto">
+          <p className="mt-3 text-white/90 max-w-2xl mx-auto [text-shadow:0_1px_10px_rgba(0,0,0,0.85)]">
             وَإِنَّهَا لَشِرْعَةُ السَّمَاءِ؛ غَيِّرْ نَفْسَكَ تُغَيِّرِ التَّارِيخَ
           </p>
         </div>
