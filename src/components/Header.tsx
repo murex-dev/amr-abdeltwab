@@ -3,22 +3,19 @@ import { Link, NavLink, useNavigate } from 'react-router-dom';
 import NotificationBell from './NotificationBell';
 import { getSupabase } from '../lib/supabase';
 
+const THEME_KEY = 'theme';
 const NAV = [
   { to: '/achievements', label: 'الإنجازات' },
+  { to: '/accountability', label: 'جدول المحاسبة' },
   { to: '/suggestions', label: 'الملاحظات والاقتراحات' },
 ];
 
-const THEME_KEY = 'amr-theme';
-
-/** الوضع المحفوظ من زيارة سابقة، وإلا الوضع اللي index.html طبّقه. */
 function readSavedTheme(): boolean {
   try {
-    const saved = localStorage.getItem(THEME_KEY);
+    const saved = window.localStorage.getItem(THEME_KEY);
     if (saved === 'dark') return true;
     if (saved === 'light') return false;
-  } catch {
-    // Storage disabled: fall through to whatever <html> already carries.
-  }
+  } catch { /* ignore */ }
   return document.documentElement.classList.contains('dark');
 }
 
@@ -32,11 +29,7 @@ export default function Header() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
-    try {
-      localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
-    } catch {
-      // Storage disabled (private mode): the theme still works for this visit.
-    }
+    try { window.localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch { /* ignore */ }
   }, [dark]);
 
   useEffect(() => {
