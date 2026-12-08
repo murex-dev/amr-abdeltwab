@@ -1,12 +1,24 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import SeriesCard from '../components/SeriesCard';
 import SearchBar from '../components/SearchBar';
-import { fetchSeries, searchSeries, type Series } from '../lib/series';
+import {
+  countLessons,
+  fetchLessons,
+  fetchSeries,
+  fetchSeriesBySlug,
+  searchSeries,
+  type Lesson,
+  type Series,
+} from '../lib/series';
 
 export default function Home() {
   const [query, setQuery] = useState('');
   const [series, setSeries] = useState<Series[]>([]);
   const [loading, setLoading] = useState(true);
+  const [featured, setFeatured] = useState<Series | null>(null);
+  const [featuredLessons, setFeaturedLessons] = useState<Lesson[]>([]);
+  const [featuredLessonCount, setFeaturedLessonCount] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -22,6 +34,44 @@ export default function Home() {
       cancelled = true;
     };
   }, [query]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetchSeriesBySlug('idaat-manhajiyya')
+      .then(async (row) => {
+        if (cancelled || !row) return;
+        setFeatured(row);
+        try {
+          const [lessons, count] = await Promise.all([
+            fetchLessons(row.id),
+            countLessons(row.id),
+          ]);
+          if (!cancelled) {
+            setFeaturedLessons(lessons);
+            setFeaturedLessonCount(count);
+          }
+        } catch {
+          // تبقى البطاقة المميزة دون تفاصيل الدروس إن تعذّر تحميلها
+        }
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const featuredFirstLesson = featuredLessons[0];
+  const featuredTelegramUrl = featuredFirstLesson?.telegram_url ?? null;
+  const featuredLessonLabel =
+    featuredLessonCount === 0
+      ? 'لا توجد محاضرات بعد'
+      : featuredLessonCount === 1
+        ? 'محاضرة واحدة'
+        : featuredLessonCount === 2
+          ? 'محاضرتان'
+          : featuredLessonCount <= 10
+            ? `${featuredLessonCount} محاضرات`
+            : `${featuredLessonCount} محاضرة`;
 
   return (
     <div>
@@ -46,8 +96,39 @@ export default function Home() {
             مكتبة شاملة لمحاضرات وخطب الشيخ عمرو عبد التواب
           </p>
           <p className="mt-3 text-sm sm:text-base text-white/90 max-w-2xl mx-auto [text-shadow:0_1px_10px_rgba(0,0,0,0.85)]">
-            وَإِنَّهَا لَشِرْعَةُ السَّمَاءِ؛ غَيِّرْ نَفْسَكَ تُغَيِّرِ التَّارِيخَ
+            «طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ»
           </p>
+          <p className="mt-2 text-sm text-white/80">حديث شريف</p>
+          {featured && (
+            <article aria-label="السلسلة المميزة" className="mx-auto mt-10 max-w-2xl rounded-xl border border-white/20 bg-white/10 p-6 text-start shadow-lg backdrop-blur">
+              <div className="flex items-center justify-between gap-2">
+                <span className="rounded-full bg-[#d9b64a] px-3 py-1 text-xs font-bold text-[#0b2a5b]">سلسلة مميزة</span>
+                {featured.is_new && (
+                  <span className="rounded-full bg-[#d9b64a] px-3 py-1 text-xs font-bold text-[#0b2a5b]">جديد</span>
+                )}
+              </div>
+              <h2 className="mt-4 font-display text-2xl font-bold text-white">{featured.title}</h2>
+              {featured.description && (
+                <p className="mt-2 text-white/85">{featured.description}</p>
+              )}
+              {featuredLessonCount > 0 && (
+                <p className="mt-3 text-sm text-white/85">
+                  {featuredLessonLabel}
+                  {featuredFirstLesson ? ` • أول درس: ${featuredFirstLesson.title}` : ''}
+                </p>
+              )}
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link to={`/series/${featured.slug}`} className="rounded-full bg-[#d9b64a] px-5 py-2 text-sm font-bold text-[#0b2a5b] hover:bg-[#c8a83e]">
+                  عرض السلسلة
+                </Link>
+                {featuredTelegramUrl && (
+                  <a href={featuredTelegramUrl} target="_blank" rel="noreferrer" className="rounded-full border border-white/40 px-5 py-2 text-sm font-semibold text-white hover:border-white">
+                    الاستماع عبر تيليجرام
+                  </a>
+                )}
+              </div>
+            </article>
+          )}
         </div>
       </section>
 
@@ -80,7 +161,7 @@ export default function Home() {
             <p className="text-muted mt-2">
               {query.trim()
                 ? 'جرّب كلمة بحث مختلفة.'
-                : 'ستظهر السلاسل هنا فور إضافتها من قاعدة البيانات.'}
+                : 'لا توجد سلاسل متاحة حاليًا.'}
             </p>
           </div>
         ) : (
@@ -90,16 +171,6 @@ export default function Home() {
             ))}
           </div>
         )}
-      </section>
-
-      {/* About teaser */}
-      <section className="max-w-7xl mx-auto px-4 pb-10">
-        <div className="bg-[#FAF6ED] dark:bg-[#221d12] rounded-xl border border-gold-700/25 dark:border-gold-400/25 p-6 md:p-8 text-center">
-          <h2 className="text-xl sm:text-2xl font-extrabold">عن الشيخ عمرو عبد التواب</h2>
-          <p className="text-muted mt-2">
-            تعرّف على الشيخ ومسيرته العلمية والدعوية.
-          </p>
-        </div>
       </section>
     </div>
   );
