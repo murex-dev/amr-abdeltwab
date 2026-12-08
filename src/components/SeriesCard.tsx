@@ -21,6 +21,17 @@ export default function SeriesCard({ series, lessonCount }: Props) {
     }
   };
 
+  const lessonLabel =
+    lessonCount === undefined
+      ? 'محاضرات السلسلة'
+      : lessonCount === 1
+        ? 'محاضرة واحدة'
+        : lessonCount === 2
+          ? 'محاضرتان'
+          : lessonCount <= 10
+            ? `${lessonCount} محاضرات`
+            : `${lessonCount} محاضرة`;
+
   return (
     <article className="bg-surface rounded-xl border border-border overflow-hidden shadow-sm hover:shadow-md hover:border-gold-700/50 dark:hover:border-gold-400/50 transition">
       <Link to={`/series/${series.slug}`}>
@@ -66,9 +77,7 @@ export default function SeriesCard({ series, lessonCount }: Props) {
         )}
         <div className="mt-3 flex items-center justify-between">
           <span className="text-sm text-muted">
-            {lessonCount !== undefined
-              ? `${lessonCount} محاضرة`
-              : 'محاضرات السلسلة'}
+            {lessonLabel}
           </span>
           <button
             type="button"
