@@ -81,11 +81,11 @@ export default function SeriesDetail() {
   }, [slug]);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
+    supabase!.auth.getUser().then(({ data }) => {
       setUserId(data.user?.id ?? null);
       setAuthChecked(true);
     });
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data } = supabase!.auth.onAuthStateChange((_event, session) => {
       setUserId(session?.user.id ?? null);
     });
     return () => {
