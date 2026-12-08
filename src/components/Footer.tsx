@@ -9,7 +9,7 @@ export default function Footer() {
               alt="عمرو عبد التواب"
               className="h-10 sm:h-12 w-auto"
             />
-            <p className="font-display text-xl sm:text-2xl font-bold">موقع عمرو عبد التواب</p>
+            <p className="font-display text-xl sm:text-2xl font-bold">عمرو عبد التواب</p>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-white/80">
             مكتبة شاملة لمحاضرات وخطب ودروس الشيخ عمرو عبد التواب.
@@ -18,7 +18,7 @@ export default function Footer() {
         <div className="text-center md:text-left">
           <p className="text-sm">جميع الحقوق محفوظة ©2026</p>
           <p className="text-sm text-white/80 mt-2">
-            تم إنشاء هذا الموقع بغرض نشر العلم
+            أُنشئ هذا العمل بغرض نشر العلم
           </p>
         </div>
       </div>
