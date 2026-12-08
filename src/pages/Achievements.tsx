@@ -20,7 +20,7 @@ export default function Achievements() {
 
   if (signedIn === null) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-16">
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 py-16">
         <div className="h-8 w-1/2 bg-[#e5e5e5] dark:bg-[#202020] rounded animate-pulse" />
       </div>
     );
@@ -28,7 +28,7 @@ export default function Achievements() {
 
   if (!signedIn) {
     return (
-      <div className="max-w-4xl mx-auto px-4 py-16 text-center">
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 py-16 text-center">
         <h1 className="text-2xl sm:text-3xl font-extrabold">الإنجازات</h1>
         <span className="mt-2 block h-1 w-16 rounded-full bg-gold-700 dark:bg-gold-400 mx-auto" />
         <p className="text-muted mt-3">
@@ -45,7 +45,7 @@ export default function Achievements() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10">
+    <div className="max-w-4xl mx-auto px-6 sm:px-8 py-10">
       <h1 className="text-2xl sm:text-3xl font-extrabold">إنجازاتك</h1>
       <span className="mt-2 block h-1 w-16 rounded-full bg-gold-700 dark:bg-gold-400" />
       <div className="mt-6 text-center py-12 border border-dashed border-border rounded-xl">
