@@ -6,7 +6,6 @@ import { getSupabase } from '../lib/supabase';
 const THEME_KEY = 'theme';
 const NAV = [
   { to: '/achievements', label: 'الإنجازات' },
-  { to: '/accountability', label: 'جدول المحاسبة' },
   { to: '/suggestions', label: 'الملاحظات والاقتراحات' },
 ];
 

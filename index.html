@@ -18,9 +18,8 @@
       // الوضع الداكن المختار من الزائر يتطبق قبل ما الصفحة ترسم،
       // عشان الفتح المباشر يفضل بنفس الوضع من غير وميض فاتح.
       try {
-        if (localStorage.getItem('amr-theme') === 'dark') {
-          document.documentElement.classList.add('dark');
-        }
+        var saved = localStorage.getItem('theme') || localStorage.getItem('amr-theme');
+        if (saved === 'dark') document.documentElement.classList.add('dark');
       } catch (e) {}
     </script>
   </head>
